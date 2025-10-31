@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Umbrella Corporation R.C - Portal Interno de Investigación</title>
-  <link rel="icon" href="https://upload.wikimedia.org/wikipedia/en/e/e3/Umbrella_Corporation_logo.svg">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umbrella Corporation R.C - Portal Interno</title>
+  <link rel="icon" href="umbrella_logo.png" />
   <style>
-    /* ===== Estilos base ===== */
     * {
       margin: 0;
       padding: 0;
@@ -17,13 +15,13 @@
 
     body {
       height: 100vh;
-      background: url('{{ url_for("static", filename="images/background.png") }}') no-repeat center center/cover;
+      background: url('umbrella_bg.png') no-repeat center center/cover;
+      background-attachment: fixed;
       display: flex;
       align-items: center;
       justify-content: center;
-      background-attachment: fixed;
-      color: #f1f1f1;
       overflow: hidden;
+      color: #f1f1f1;
     }
 
     .overlay {
@@ -54,10 +52,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .login-container img {
+      width: 90px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
     .login-container h1 {
       font-size: 1.6rem;
       color: #ff1a1a;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.3rem;
       letter-spacing: 1px;
     }
 
@@ -108,12 +112,6 @@
       box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
     }
 
-    .error {
-      color: #ff4d4d;
-      font-size: 0.85rem;
-      margin-top: -0.5rem;
-    }
-
     footer {
       position: absolute;
       bottom: 10px;
@@ -136,22 +134,29 @@
   <div class="overlay"></div>
 
   <div class="login-container">
+    <!-- LOGO -->
+    <img src="umbrella_logo.png" alt="Umbrella Corporation Logo" />
+
+    <!-- TÍTULOS -->
     <h1>Umbrella Corporation R.C</h1>
     <h2>Portal Interno de Investigación</h2>
 
-    {% if error %}
-      <p class="error">{{ error }}</p>
-    {% endif %}
-
-    <form method="POST" action="/">
-      <input type="text" name="username" placeholder="Usuario" required autofocus>
-      <input type="password" name="password" placeholder="Contraseña" required>
-      <button type="submit">Iniciar Sesión</button>
+    <!-- FORMULARIO -->
+    <form onsubmit="return false;">
+      <input type="text" placeholder="Usuario" required />
+      <input type="password" placeholder="Contraseña" required />
+      <button type="submit" onclick="fakeLogin()">Iniciar Sesión</button>
     </form>
   </div>
 
   <footer>
     © 2025 Umbrella Corporation R.C | Acceso restringido a personal autorizado
   </footer>
+
+  <script>
+    function fakeLogin() {
+      alert("Sistema en modo demostración. Inicie sesión localmente con Flask para funcionalidad real.");
+    }
+  </script>
 </body>
 </html>
